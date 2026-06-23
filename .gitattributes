@@ -1,3 +1,5 @@
+adapter/gemma3-ru-ab-translator/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text
+adapter/nllb-200-distilled-1.3B-ru-ab-translator/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text
 dataset/ab-mono.txt filter=lfs diff=lfs merge=lfs -text
 dataset/ab-ru-parallel.csv filter=lfs diff=lfs merge=lfs -text
 dataset_nllb/train.csv filter=lfs diff=lfs merge=lfs -text

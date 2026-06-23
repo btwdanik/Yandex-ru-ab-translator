@@ -155,6 +155,7 @@ cython_debug/
 /weights/*
 !/weights/.gitkeep
 *.safetensors
+!adapter/*/adapter_model.safetensors
 *.bin
 *.pt
 *.pth
