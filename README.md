@@ -15,6 +15,7 @@
 
 ## Структура
 
+- [Запуск решения](#запуск-решения)
 - [Условие задачи](#условие-задачи)
 - [Идея решения](#идея-решения)
 - [Структура проекта](#структура-проекта)
@@ -25,6 +26,38 @@
 - [Оценка качества](#оценка-качества)
 - [Сравнение моделей](#сравнение-моделей)
 - [Вывод](#вывод)
+
+---
+
+## Запуск решения
+
+```bash
+pip install -r requirements.txt
+```
+
+Если нужна Gemma, добавьте Hugging Face token в `.env`:
+
+```env
+HF_TOKEN=hf_...
+```
+
+Скачайте базовые веса нужной модели:
+
+```bash
+python download_gemma_weights.py
+# или
+python download_nllb_weights.py
+```
+
+Положите входные данные в `input.pickle` и запустите один из файлов:
+
+```bash
+python gemma_solution.py
+# или
+python nllb_solution.py
+```
+
+Результат будет сохранён в `output.json`.
 
 ---
 
@@ -69,11 +102,21 @@
 Примерная структура проекта:
 
 ```text
-Yandex-ab-ru-translator/
+Yandex-ru-ab-translator/
 │
 ├── adapter/
-│   ├── gemma-3-ru-ab-translator/
-│   └── nllb-200-distilled-1.3b-ru-ab-translator/
+│   ├── gemma3-ru-ab-translator/
+│   │   ├── adapter_config.json
+│   │   ├── adapter_model.safetensors
+│   │   ├── tokenizer.json
+│   │   └── ...
+│   └── nllb-200-distilled-1.3B-ru-ab-translator/
+│       ├── adapter_config.json
+│       ├── adapter_model.safetensors
+│       ├── tokenizer.json
+│       ├── target_lang.txt
+│       ├── target_lang_id.txt
+│       └── ...
 │
 ├── dataset/
 │   ├── ab-mono.txt
@@ -88,11 +131,11 @@ Yandex-ab-ru-translator/
 │   └── val.csv
 │
 ├── weights/
-│   ├── gemma-3-1b-it/
-│   └── nllb-200-distilled-1.3B/
+│   └── ...
 │
 ├── ru-ab-gemma-3-1b-it.ipynb
 ├── ru-ab-nllb-200-distilled-1.3B.ipynb
+├── ru-ab-gemma-4-baseline-submission.zip
 ├── gemma_solution.py
 ├── nllb_solution.py
 ├── eval_bleu_chrf.py
@@ -108,12 +151,13 @@ Yandex-ab-ru-translator/
 
 Где:
 
-- `adapter/` — папка с обученными LoRA-адаптерами
-- `weights/` — папка с базовыми весами моделей
+- `adapter/` — папка с обученными LoRA-адаптерами и их весами
+- `weights/` — пустая папка под локальные базовые веса моделей (сами веса скачиваются скриптами)
 - `dataset_gemma/` — датасет в формате, удобном для Gemma
 - `dataset_nllb/` — датасет в формате, удобном для NLLB
 - `ru-ab-gemma-3-1b-it.ipynb` — ноутбук с полным пайплайном обучения Gemma
 - `ru-ab-nllb-200-distilled-1.3B.ipynb` — ноутбук с полным пайплайном обучения NLLB
+- `ru-ab-gemma-4-baseline-submission.zip` — архив с базовым решением/submission
 - `gemma_solution.py` — инференс для Gemma
 - `nllb_solution.py` — инференс для NLLB
 - `eval_bleu_chrf.py` — универсальный файл для оценки BLEU/chrF
@@ -121,7 +165,7 @@ Yandex-ab-ru-translator/
 - `download_nllb_weights.py` — скачивание базовых весов NLLB
 - `input.pickle` — входной файл для финального решения
 - `output.json` — файл с результатами перевода
-- `example.env` — пример конфигурации (для Hugging Face token)
+- `example.env` — пример конфигурации (для Hugging Face)
 - `requirements.txt` — зависимости для запуска решения
 - `problem.md` — подробное условие задачи с описанием ограничений и формата оценки
 
@@ -194,7 +238,7 @@ target: абхазский текст
 | `max_seq_length` | 512 |
 | `per_device_train_batch_size` | 8 |
 | `gradient_accumulation_steps` | 2 |
-| Precision | `fp16` |
+| `Precision` | `fp16` |
 
 ---
 
@@ -234,7 +278,7 @@ target: абхазский текст
 | `max_seq_length` | 512 |
 | `per_device_train_batch_size` | 4 |
 | `gradient_accumulation_steps` | 4 |
-| Precision | `fp16` |
+| `Precision` | `fp16` |
 
 ---
 
